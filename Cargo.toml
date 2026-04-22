@@ -1,0 +1,8 @@
+[package]
+name    = "cranelift-awslc-repro"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+aws-lc-rs = "1.16.3"

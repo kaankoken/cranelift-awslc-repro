@@ -1,0 +1,25 @@
+[build]
+rustflags = ["-Z", "threads=16"]
+
+[target.'cfg(target_os = "linux")']
+rustflags = ["-C", "link-arg=-fuse-ld=mold", "-Z", "share-generics=y"]
+
+[target.'cfg(target_os = "macos")']
+rustflags = ["-Z", "share-generics=y"]
+
+[target.'cfg(any(target_arch = "arm", target_arch = "aarch64"))']
+rustflags = ["-C", "target-feature=+fp16,+fhm"]
+
+[unstable]
+binary-dep-depinfo = true
+codegen-backend    = true
+
+[profile.dev]
+codegen-backend = "cranelift"
+split-debuginfo = "unpacked"
+
+#[profile.dev.package.aws-lc-rs]
+#codegen-backend = "llvm"
+
+#[profile.dev.package.aws-lc-sys]
+#codegen-backend = "llvm"
